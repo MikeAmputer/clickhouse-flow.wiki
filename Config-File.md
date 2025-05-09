@@ -4,6 +4,8 @@ To override the default configuration, you can mount your own `config.json` into
 docker run -v $(pwd)/config.json:/app/config/config.json ghcr.io/mikeamputer/ch-flow:latest
 ```
 
+Partial config is acceptable.
+
 ## Example
 
 ```json
