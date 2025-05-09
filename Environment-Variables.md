@@ -9,7 +9,7 @@
 
 ## Database Configuration
 
-These values will be appended to the `databaseConfigs` array in `config.json` at runtime.
+These values will be appended to the `databaseConfigs` array in `config.json` at runtime. For a more complex or multiple DB configurations, use [configuration file](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs).
 
 | Variable             | Type    | Description                                  |
 |----------------------|---------|----------------------------------------------|
