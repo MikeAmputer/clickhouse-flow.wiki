@@ -2,8 +2,8 @@
 
 | Variable            | Type    | Description                              | Default                    |
 |---------------------|---------|------------------------------------------|----------------------------|
-| `CHF_CONFIG_PATH`   | string  | Path to the config JSON file             | `/app/config/config.json` |
-| `CHF_CACHE_CONFIG`  | boolean | Enable or disable config caching         | `true`                    |
+| `CHF_CONFIG_PATH`   | string  | Path to the config JSON file             | `/app/config/config.json`  |
+| `CHF_CACHE_CONFIG`  | boolean | Enable or disable config caching         | `true`                     |
 
 ---
 
@@ -36,11 +36,12 @@ Each value provided will override the corresponding key in the `exportConfig` se
 
 Each value provided will override the corresponding key in the `canvasConfig` section of `config.json` at runtime.
 
-| Variable                       | Type    | Description                                         | Notes / Example         |
+| Variable                       | Type    | Description                                         | Notes / Example          |
 |--------------------------------|---------|-----------------------------------------------------|--------------------------|
 | `CHF_CANVAS_SNAP_TO_GRID`      | boolean | Snap canvas elements to a grid                      |                          |
 | `CHF_CANVAS_GRID_SIZE`         | number  | Grid size in pixels                                 | Positive integer         |
 | `CHF_CANVAS_BACKGROUND_COLOR`  | string  | Hex color for canvas background (`#rrggbb` format)  | e.g. `#ffffff`           |
+| `CHF_CANVAS_AUTO_FIT_VIEW`     | boolean | Fit view of flow chart on database selection        |                          |
 
 ---
 
