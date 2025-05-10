@@ -44,8 +44,8 @@ An array of configurations for database connections.
 
  - `name`: A unique logical name used to identify the config. This value will appear in the database selection dropdown.
  - `config.connectionSettings`: Includes ClickHouse `url`, `username`, and `password`.
- - `targetDatabases`: An array of database names (each ClickHouse database is effectively a schema) to include in the flow chart.
- - `presentationDatabase`: The main database of the flow chart.
+ - `config.targetDatabases`: An array of database names (each ClickHouse database is effectively a schema) to include in the flow chart.
+ - `config.presentationDatabase`: The main database of the flow chart.
 
 ### exportConfig
 
