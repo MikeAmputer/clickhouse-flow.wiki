@@ -20,7 +20,8 @@ Partial config is acceptable.
           "password": "developer"
         },
         "targetDatabases": ["flow_test"],
-        "presentationDatabase": "flow_test"
+        "presentationDatabase": "flow_test",
+        "respectJoins": true
       }
     }
   ],
@@ -31,7 +32,8 @@ Partial config is acceptable.
   "canvasConfig": {
     "snapToGrid": true,
     "gridSize": 15,
-    "backgroundColor": "#e0e0dc"
+    "backgroundColor": "#e0e0dc",
+    "autoFitView": true
   }
 }
 ```
@@ -43,9 +45,11 @@ Partial config is acceptable.
 An array of configurations for database connections.
 
  - `name`: A unique logical name used to identify the config. This value will appear in the database selection dropdown.
- - `config.connectionSettings`: Includes ClickHouse `url`, `username`, and `password`.
- - `config.targetDatabases`: An array of database names (each ClickHouse database is effectively a schema) to include in the flow chart.
- - `config.presentationDatabase`: The main database of the flow chart.
+ - `config`
+   - `connectionSettings`: Includes ClickHouse `url`, `username`, and `password`.
+   - `targetDatabases`: An array of database names (each ClickHouse database is effectively a schema) to include in the flow chart.
+   - `presentationDatabase`: The main database of the flow chart.
+   - `respectJoins`: Treat joined tables as an additional data source when calculating edges.
 
 ### exportConfig
 
@@ -57,3 +61,4 @@ An array of configurations for database connections.
  - `snapToGrid`: Enables or disables snapping elements to a grid.
  - `gridSize`: Size of the snapping grid in pixels.
  - `backgroundColor`: Hex color for canvas background (e.g., #e0e0dc).
+ - `autoFitView`: Fit view of flow chart on database selection.
