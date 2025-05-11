@@ -1,7 +1,7 @@
 To override the default configuration, you can mount your own `config.json` into the container using a Docker volume:
 
 ```bash
-docker run -v $(pwd)/config.json:/app/config/config.json ghcr.io/mikeamputer/ch-flow:latest
+docker run -v $(pwd)/config.json:/app/config/config.json mikeamputer/ch-flow:latest
 ```
 
 Partial config is acceptable.
