@@ -17,7 +17,7 @@ These values will be appended to the `databaseConfigs` array in `config.json` at
 | `CHF_DB_USERNAME`    | string  | Database username                            |
 | `CHF_DB_PASSWORD`    | string  | Database password                            |
 | `CHF_DB_NAME`        | string  | Name of the database                         |
-| `CHF_DB_CONFIG_NAME` | string  | Config name identifier for DB-related logic  |
+| `CHF_DB_CONFIG_NAME` | string  | Optional name used to identify this database configuration (defaults to `CHF_DB_NAME` if not set) |
 
 ---
 
