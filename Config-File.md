@@ -72,4 +72,4 @@ An array of configurations for database connections.
  - `renderMode`: Determines how a materialized view is displayed. Possible values:
    - `ROWS` — Display materialized view output as regular table rows stated in DDL (legacy behavior).
    - `AS_SELECT` — Display the materialized view using its SELECT query.
-   - `CREATE_COMMAN`D — Display the full CREATE statement.
+   - `CREATE_COMMAND` — Display the full CREATE statement.
