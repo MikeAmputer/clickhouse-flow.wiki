@@ -34,6 +34,10 @@ Partial config is acceptable.
     "gridSize": 15,
     "backgroundColor": "#e0e0dc",
     "autoFitView": true
+  },
+  "materializedViewsConfig":
+  {
+    "renderMode": "AS_SELECT"
   }
 }
 ```
@@ -62,3 +66,10 @@ An array of configurations for database connections.
  - `gridSize`: Size of the snapping grid in pixels.
  - `backgroundColor`: Hex color for canvas background (e.g., #e0e0dc).
  - `autoFitView`: Fit view of flow chart on database selection.
+
+### materializedViewsConfig
+
+ - `renderMode`: Determines how a materialized view is displayed. Possible values:
+   - `ROWS` — Display materialized view output as regular table rows stated in DDL (legacy behavior).
+   - `AS_SELECT` — Display the materialized view using its SELECT query.
+   - `CREATE_COMMAN`D — Display the full CREATE statement.
