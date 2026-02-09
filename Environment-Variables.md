@@ -45,4 +45,14 @@ Each value provided will override the corresponding key in the `canvasConfig` se
 
 ---
 
+## Materialized View Settings
+
+Each value provided will override the corresponding key in the `materializedViewsConfig` section of `config.json` at runtime.
+
+| Variable                       | Type    | Description                                         | Notes / Example          |
+|--------------------------------|---------|-----------------------------------------------------|--------------------------|
+| `CHF_MAT_VIEWS_RENDER_MODE`    | enum    | Determines how a materialized view is displayed     | `ROWS`, `AS_SELECT`, `CREATE_COMMAND` ([see config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#materializedviewsconfig)) |
+
+---
+
 For those who want to dive deeper, you can find the [current environment variable schema in `env.ts`](https://github.com/MikeAmputer/clickhouse-flow/blob/master/app/config/env.ts).
