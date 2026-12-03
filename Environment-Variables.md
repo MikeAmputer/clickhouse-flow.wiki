@@ -9,15 +9,19 @@
 
 ## Database Configuration
 
-These values will be appended to the `databaseConfigs` array in `config.json` at runtime. For a more complex or multiple DB configurations, use [configuration file](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs).
+These values define a database configuration that is added to the beginning of the `databaseConfigs` array in `config.json` at runtime. For a more complex or multiple DB configurations, use [configuration file](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs).
 
 | Variable             | Type    | Description                                  |
 |----------------------|---------|----------------------------------------------|
 | `CHF_DB_URL`         | string  | Full database connection URL                 |
 | `CHF_DB_USERNAME`    | string  | Database username                            |
-| `CHF_DB_PASSWORD`    | string  | Database password                            |
+| `CHF_DB_PASSWORD`    | string  | Optional database password (defaults to an empty string) |
 | `CHF_DB_NAME`        | string  | Name of the database                         |
 | `CHF_DB_CONFIG_NAME` | string  | Optional name used to identify this database configuration (defaults to `CHF_DB_NAME` if not set) |
+
+`CHF_DB_URL`, `CHF_DB_USERNAME`, and `CHF_DB_NAME` are all required: if any of them is missing, no database configuration is added.
+
+The resulting configuration uses `CHF_DB_NAME` as both the only target database and the presentation database, with `respectJoins` enabled.
 
 ---
 
