@@ -23,6 +23,8 @@ These values define a database configuration that is added to the beginning of t
 
 The resulting configuration uses `CHF_DB_NAME` as both the only target database and the presentation database, with `respectJoins` enabled.
 
+An entry in `config.json` with the same name is replaced by this configuration.
+
 ---
 
 ## Export Settings

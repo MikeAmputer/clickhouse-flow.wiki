@@ -59,7 +59,7 @@ An array of configurations for database connections.
    - `connectionSettings`: Includes ClickHouse `url`, `username`, and `password`.
    - `targetDatabases`: An array of database names (each ClickHouse database is effectively a schema) to include in the flow chart.
    - `presentationDatabase`: The main database of the flow chart. Its tables are shown without the `database.` name prefix, while tables from other target databases keep it.
-   - `respectJoins`: Treat joined tables (including comma joins) as an additional data source when calculating edges. Considered `false` if omitted.
+   - `respectJoins`: Treat joined tables (including comma joins) as an additional data source when calculating edges. Considered `false` if omitted. Tables selected `FROM` inside a subquery, including a joined one, are data sources regardless of this setting.
 
 ### exportConfig
 
