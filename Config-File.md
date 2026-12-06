@@ -25,7 +25,7 @@ Settings can also be provided or overridden with [environment variables](https:/
         },
         "targetDatabases": ["flow_test"],
         "presentationDatabase": "flow_test",
-        "respectJoins": true
+        "joinEdgeStyle": "DASHED"
       }
     }
   ],
@@ -59,7 +59,11 @@ An array of configurations for database connections.
    - `connectionSettings`: Includes ClickHouse `url`, `username`, and `password`.
    - `targetDatabases`: An array of database names (each ClickHouse database is effectively a schema) to include in the flow chart.
    - `presentationDatabase`: The main database of the flow chart. Its tables are shown without the `database.` name prefix, while tables from other target databases keep it.
-   - `respectJoins`: Treat joined tables (including comma joins) as an additional data source when calculating edges. Considered `false` if omitted. Tables selected `FROM` inside a subquery, including a joined one, are data sources regardless of this setting.
+   - `joinEdgeStyle`: Determines whether joined tables (including comma joins) are treated as an additional data source, and how their edges are drawn, both on the canvas and in exports. Default: `"DASHED"`, unless `respectJoins` is present. Tables selected `FROM` inside a subquery, including a joined one, are data sources regardless of this setting, and their edges are drawn as solid lines. Possible values:
+     - `NONE` — Joined tables add no edges.
+     - `COMMON` — Edges from joined tables look like any other edge.
+     - `DASHED` — Edges from joined tables are drawn as dashed lines.
+   - `respectJoins`: **Obsolete**, use `joinEdgeStyle`. It is used only when `joinEdgeStyle` is omitted: `true` is the same as `"COMMON"`, `false` as `"NONE"`.
 
 ### exportConfig
 
