@@ -19,10 +19,12 @@ These values define a database configuration that is added to the beginning of t
 | `CHF_DB_NAME`        | string  | Name of the database                         |
 | `CHF_DB_CONFIG_NAME` | string  | Optional name used to identify this database configuration (defaults to `CHF_DB_NAME` if not set) |
 | `CHF_DB_JOIN_EDGE_STYLE` | enum | Optional: `NONE`, `COMMON`, or `DASHED` (default) ([see config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs)) |
+| `CHF_DB_DISTRIBUTED_EDGE_STYLE` | enum | Optional: `NONE`, `COMMON`, `DASHED`, or `DOTTED` (default) ([see config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs)) |
+| `CHF_DB_ENGINE_ARGUMENTS_STYLE` | enum | Optional: `SHORTEN_LONG` (default), `SHORTEN_ALL`, `FULL`, or `ROWS` ([see config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs)) |
 
-`CHF_DB_URL`, `CHF_DB_USERNAME`, and `CHF_DB_NAME` are all required: if any of them is missing, no database configuration is added.
+`CHF_DB_URL`, `CHF_DB_USERNAME`, and `CHF_DB_NAME` are all required: if any of them is missing, no database configuration is added. If only some of them are set, the server log names the missing ones.
 
-The resulting configuration uses `CHF_DB_NAME` as both the only target database and the presentation database, with `joinEdgeStyle` taken from `CHF_DB_JOIN_EDGE_STYLE`.
+The resulting configuration uses `CHF_DB_NAME` as both the only target database and the presentation database, with `joinEdgeStyle` taken from `CHF_DB_JOIN_EDGE_STYLE`, `distributedEdgeStyle` from `CHF_DB_DISTRIBUTED_EDGE_STYLE` and `engineArgumentsStyle` from `CHF_DB_ENGINE_ARGUMENTS_STYLE`.
 
 An entry in `config.json` with the same name is replaced by this configuration.
 

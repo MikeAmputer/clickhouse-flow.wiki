@@ -25,7 +25,9 @@ Settings can also be provided or overridden with [environment variables](https:/
         },
         "targetDatabases": ["flow_test"],
         "presentationDatabase": "flow_test",
-        "joinEdgeStyle": "DASHED"
+        "joinEdgeStyle": "DASHED",
+        "distributedEdgeStyle": "DOTTED",
+        "engineArgumentsStyle": "SHORTEN_LONG"
       }
     }
   ],
@@ -54,16 +56,32 @@ The connection `url` is resolved from inside the ch-flow container, where `local
 
 An array of configurations for database connections.
 
+An entry is skipped, and an error is written to the server log, if `name`, `url` or `targetDatabases` is missing or empty, or if `username` is an empty string. `password` may be empty. When several entries have the same `name`, only the first valid one is kept.
+
+Parts of the file with the wrong type, such as a `null` entry or a `databaseConfigs` that is not an array, are also ignored with an error in the server log. This applies to the other sections too, which then use their defaults.
+
  - `name`: A unique logical name used to identify the config. This value will appear in the database selection dropdown.
  - `config`
    - `connectionSettings`: Includes ClickHouse `url`, `username`, and `password`.
    - `targetDatabases`: An array of database names (each ClickHouse database is effectively a schema) to include in the flow chart.
-   - `presentationDatabase`: The main database of the flow chart. Its tables are shown without the `database.` name prefix, while tables from other target databases keep it.
-   - `joinEdgeStyle`: Determines whether joined tables (including comma joins) are treated as an additional data source, and how their edges are drawn, both on the canvas and in exports. Default: `"DASHED"`, unless `respectJoins` is present. Tables selected `FROM` inside a subquery, including a joined one, are data sources regardless of this setting, and their edges are drawn as solid lines. Possible values:
-     - `NONE` — Joined tables add no edges.
-     - `COMMON` — Edges from joined tables look like any other edge.
-     - `DASHED` — Edges from joined tables are drawn as dashed lines.
+   - `presentationDatabase`: Optional. The main database of the flow chart. Its tables are shown without the `database.` name prefix, while tables from other target databases keep it. If omitted, all tables are shown with the prefix.
+   - `joinEdgeStyle`: Determines whether joined tables (including comma joins) and lookups (`dictGet`, `dictHas`, `dictIsIn` and `IN table`) are treated as an additional data source, and how their edges are drawn, both on the canvas and in exports. Default: `"DASHED"`, unless `respectJoins` is present. Tables selected `FROM` inside a subquery, including a joined one, are data sources regardless of this setting, and their edges are drawn as solid lines. Possible values:
+     - `NONE` — Joined tables and lookups add no edges.
+     - `COMMON` — Edges from joined tables and lookups look like any other edge.
+     - `DASHED` — Edges from joined tables and lookups are drawn as dashed lines.
    - `respectJoins`: **Obsolete**, use `joinEdgeStyle`. It is used only when `joinEdgeStyle` is omitted: `true` is the same as `"COMMON"`, `false` as `"NONE"`.
+   - `distributedEdgeStyle`: Determines how a `Distributed` table is linked to its local table. The link has no arrow, and is drawn only when the local table is in one of the target databases. The local table is placed after the `Distributed` table when a materialized view writes into it, and before it otherwise. Default: `"DOTTED"`. Possible values:
+     - `NONE` — No link.
+     - `COMMON` — A solid line.
+     - `DASHED` — A dashed line.
+     - `DOTTED` — A dotted line.
+   - `engineArgumentsStyle`: Determines how the arguments in the parentheses of a table engine are shown, such as those of `Distributed(...)`. `SETTINGS` are not arguments and are not affected. Default: `"SHORTEN_LONG"`. Possible values:
+     - `SHORTEN_LONG` — Arguments are replaced with `…`, which shows them on hover, when there are more than two of them, and for any arguments of `Replicated*`, `URL` and `File` engines.
+     - `SHORTEN_ALL` — All arguments are replaced with `…`, which shows them on hover.
+     - `FULL` — Arguments are written out after the engine name, however wide that makes the table.
+     - `ROWS` — Only the engine name is shown. The arguments are listed in an `ENGINE ARGUMENTS` row of the expandable engine details.
+
+     Hover text is not part of PDF and SVG exports. Use `FULL` to include the arguments in them, or `ROWS` and expand the details before exporting.
 
 ### exportConfig
 
