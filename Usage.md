@@ -2,13 +2,9 @@ This page describes what the ch-flow canvas shows and how to work with it. Conne
 
 ## Canvas
 
-Pick a configuration in the dropdown in the top-left corner to load its tables. Scroll to zoom (between 10% and 100%) and drag the background to pan. The control panel in the bottom-left corner has the following buttons:
+Pick a configuration in the dropdown in the top-left corner to load its tables. Scroll to zoom (between 10% and 100%) and drag the background to pan.
 
- - Zoom in, zoom out and fit the whole graph into view.
- - Toggle interactivity. When it is locked, tables cannot be dragged or selected.
- - Export the graph to `PDF` or `SVG`, depending on `exportConfig.format`.
-
-The browser's own right-click menu is turned off everywhere except in text fields, so that the right-click menu of a table can be used.
+Right-clicking the canvas opens the ch-flow [context menu](#context-menu) instead of the browser's one. It is where the whole graph is exported, the view is fitted and the layout is locked.
 
 ## Reading the graph
 
@@ -33,15 +29,41 @@ Stats nodes are never matched by the search. They are faded for as long as the s
 
 ## Selection
 
-Click a table to select it. Hold `Shift` and click tables to select several of them, or hold `Shift` and drag over the canvas to select an area. Selected tables are drawn with a blue frame and can be dragged together. `Esc` clears the selection.
+Click a table to select it. Hold `Shift`, or `Ctrl` (`Cmd` on macOS), and click tables to select several of them. Hold `Shift` and drag over the canvas to select an area. Selected tables are drawn with a blue frame and can be dragged together. `Esc` clears the selection. The selection is what the `selected` entries of the [context menu](#context-menu) work on.
+
+## Context menu
+
+Right-click the canvas to open a menu. Its entries depend on where you click and on what is selected. An entry that does not apply is left out, and an entry that applies but has nothing to work on is grayed out. Right-clicking does not change the selection.
+
+| Where you click | Entries |
+| --- | --- |
+| Background | `Export as`, `Fit view`, `Lock layout` |
+| Background, something selected | `Export as`, `Export selected as`, `Fit view`, `Lock layout` |
+| Table | `Show stats` |
+| Table that is selected | `Show stats`, `Export selected as` |
+| Table that is selected together with other nodes | `Show stats`, `Show stats for selected`, `Export selected as` |
+| Stats node | `Reload stats`, `Close` |
+| Stats node that is the only selected node | `Reload stats`, `Export selected as`, `Close` |
+| Stats node that is selected together with other stats nodes | `Reload selected`, `Export selected as`, `Close selected` |
+| Stats node that is selected together with a table | `Show stats for selected`, `Reload selected`, `Export selected as`, `Close selected` |
+
+The entries for the selection are offered only when the node you click is part of it. Right-click a node outside the selection and you get the entries for that node alone. The selection counts every selected node, stats nodes included. A table inside a multi-selection can be right-clicked like any other. A stats node is a node like a table, not the background, so it never offers `Export as`.
+
+ - `Show stats` opens the stats of the table under the cursor, see [Table stats](#table-stats).
+ - `Show stats for selected` opens the stats of every selected table that can have them. It is grayed out when none of them can, and left out when only stats nodes are selected.
+ - `Reload stats` reads the numbers of a stats node again, and `Close` closes it, like the cross in its header. They act on the stats node you clicked, when it is not selected or is the only selected node.
+ - `Reload selected` and `Close selected` do the same for every selected stats node. They replace the two entries above when the stats node you clicked is selected together with other nodes. Selected tables are left alone.
+ - `Export as` saves the whole graph, and `Export selected as` saves only the selected nodes. Both open a list of formats, `PDF` and `SVG`, when you click them or rest the pointer on them for a moment, see [Export](#export). The whole graph is exported from the background, so a click on a table offers only the selected export, and only when that table is selected.
+ - `Fit view` fits the whole graph into view.
+ - `Lock layout` stops tables from being dragged or selected, and clears the current selection. The menu entry turns into `Unlock layout`. Right-clicking a table still works, so its stats can be opened while the layout is locked.
 
 ## Table stats
 
-Right-click a table and choose `Show stats` to see its numbers in a temporary node placed next to the table. The node is joined to the table by a faint line, can be dragged anywhere, and is closed with the cross in its header. Deleting the table from the canvas closes its stats node too.
+Right-click a table and choose `Show stats` to see its numbers in a temporary node placed next to the table. To open them for several tables at once, select the tables and choose `Show stats for selected`. The node is joined to the table by a faint line, can be dragged anywhere, and is closed with the cross in its header. Deleting the table from the canvas closes its stats node too.
 
-The entry is offered only for tables that can have stats: tables that store data and report their row count (for example those of the `MergeTree` family) and refreshable materialized views. Plain views and materialized views with `TO` hold no data themselves, so look at the table they write to. Dictionaries, `Distributed`, `Kafka`, `File`, `URL` and `PostgreSQL` tables have none either.
+The entries are enabled only for tables that can have stats: tables that store data and report their row count (for example those of the `MergeTree` family) and refreshable materialized views. Plain views and materialized views with `TO` hold no data themselves, so look at the table they write to. For such tables `Show stats` is grayed out. Dictionaries, `Distributed`, `Kafka`, `File`, `URL` and `PostgreSQL` tables have none either.
 
-The numbers are read when the node is opened and are not updated afterwards. Choose `Show stats` on the same table again to reload them into the same node. While they are loading the node shows a spinner, and if they cannot be loaded it says why. Reading them takes read-only queries to `system.tables` and `system.parts`, and to `system.view_refreshes` for materialized views, limited to the target databases of the configuration.
+The numbers are read when the node is opened and are not updated afterwards. Choose `Show stats` on the same table again, or `Reload stats` on the stats node, to reload them into the same node. While they are loading the node shows a spinner, and if they cannot be loaded it says why. Reading them takes read-only queries to `system.tables` and `system.parts`, and to `system.view_refreshes` for materialized views, limited to the target databases of the configuration.
 
 ### Tables with data
 
@@ -80,10 +102,10 @@ All times are shown in UTC and marked as such, so that they read the same wherev
 
 ## Export
 
-The export button saves the whole graph, not just the visible part, in the format set by `exportConfig.format`. The result looks like the canvas without the interface:
+Right-click the background and choose `Export as` to save the whole graph, not just the visible part, as `PDF` or `SVG`. The format is picked each time. While an export is running, the bottom-left corner shows a spinner. `Export selected as` saves only the selected nodes and the arrows between them, cropped to their bounds, also in the format you pick. Arrows that lead to a node outside the selection are left out. The result looks like the canvas without the interface:
 
  - Open stats nodes are included as they are. Times stay in UTC, since hover text is not part of the export.
- - Buttons, the control panel, the search box, the selection frame and search highlighting are left out.
+ - Buttons, the search box, the selection frame and search highlighting are left out.
  - Hover text such as shortened engine arguments is not exported. See `engineArgumentsStyle` for ways to keep that information.
 
-Close the stats nodes you do not want before exporting.
+Close the stats nodes you do not want before exporting the whole graph. For a selected export, leave them out of the selection.

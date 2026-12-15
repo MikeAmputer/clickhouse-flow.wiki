@@ -36,7 +36,7 @@ Each value provided will override the corresponding key in the `exportConfig` se
 
 | Variable            | Type   | Description                            | Allowed Values      |
 |---------------------|--------|----------------------------------------|---------------------|
-| `CHF_EXPORT_FORMAT` | enum   | Format used for export                 | `PDF`, `SVG`        |
+| `CHF_EXPORT_FORMAT` | enum   | Deprecated, has no effect              | `PDF`, `SVG`        |
 | `CHF_EXPORT_PADDING`| number | Padding (in pixels) applied on export  | Non-negative integer|
 
 ---

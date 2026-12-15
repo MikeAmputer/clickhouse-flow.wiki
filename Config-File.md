@@ -85,7 +85,7 @@ Parts of the file with the wrong type, such as a `null` entry or a `databaseConf
 
 ### exportConfig
 
- - `format`: Export format, either `"PDF"` or `"SVG"`. Default: `"PDF"`.
+ - `format`: Deprecated and has no effect. The format is picked in the right-click menu each time something is exported. The setting is still accepted, so existing configurations keep working.
  - `padding`: Padding (in pixels) around the exported content. Default: `20`.
 
 ### canvasConfig
