@@ -29,7 +29,7 @@ Stats nodes are never matched by the search. They are faded for as long as the s
 
 ## Selection
 
-Click a table to select it. Hold `Shift`, or `Ctrl` (`Cmd` on macOS), and click tables to select several of them. Hold `Shift` and drag over the canvas to select an area. Selected tables are drawn with a blue frame and can be dragged together. `Esc` clears the selection. The selection is what the `selected` entries of the [context menu](#context-menu) work on.
+Click a table to select it. Hold `Shift`, or `Ctrl` (`Cmd` on macOS), and click tables to select several of them. Hold `Shift` and drag over the canvas to select an area. Press `Ctrl+A` (`Cmd+A` on macOS) to select every node on the canvas, stats nodes included. It does nothing while the layout is locked, or while a text field such as the search box has focus. Selected tables are drawn with a blue frame and can be dragged together. `Esc` clears the selection. The selection is what the `selected` entries of the [context menu](#context-menu) work on.
 
 ## Context menu
 
