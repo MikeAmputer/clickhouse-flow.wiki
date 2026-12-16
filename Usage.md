@@ -18,6 +18,12 @@ Every table, view and materialized view is a node, and an arrow points from a so
  - Joined tables, dictionary lookups and `Distributed` links are drawn according to `joinEdgeStyle` and `distributedEdgeStyle`.
  - A materialized view created without `TO` stores its data in a hidden inner table, named `.inner_id.<view uuid>` (or `.inner.<view name>` in databases with the `Ordinary` engine). The inner table is shown as a regular table, and an arrow leads to it from the view. Select from the view itself in queries, not from the inner table.
 
+## Comparing databases
+
+With more than one configuration available, you can compare the schemas of two of them, for example dev and prod. Load the first one, click `Add to comparison` next to the dropdown and pick the second one in `Compare with`. Both are drawn as one graph, with added, removed and changed tables, columns and arrows marked.
+
+See [Database Comparison](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison) for how to read the result, step through the differences and compare table definitions.
+
 ## Search
 
 Press `Ctrl+F` (`Cmd+F` on macOS) to search table and column names. Matching tables are highlighted and the others are faded. A table whose matching columns are hidden by a collapsed column list says how many columns match.
