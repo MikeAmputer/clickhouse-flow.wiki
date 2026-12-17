@@ -18,15 +18,32 @@ These values define a database configuration that is added to the beginning of t
 | `CHF_DB_PASSWORD`    | string  | Optional database password (defaults to an empty string) |
 | `CHF_DB_NAME`        | string  | Name of the database                         |
 | `CHF_DB_CONFIG_NAME` | string  | Optional name used to identify this database configuration (defaults to `CHF_DB_NAME` if not set) |
+| `CHF_DB_TLS_CERT_PATH` | string | Optional path to a client certificate in PEM format, for mutual TLS ([see TLS section](#tls)) |
+| `CHF_DB_TLS_KEY_PATH` | string | Optional path to the private key of the client certificate, in PEM format and without a passphrase |
 | `CHF_DB_JOIN_EDGE_STYLE` | enum | Optional: `NONE`, `COMMON`, or `DASHED` (default) ([see config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs)) |
 | `CHF_DB_DISTRIBUTED_EDGE_STYLE` | enum | Optional: `NONE`, `COMMON`, `DASHED`, or `DOTTED` (default) ([see config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs)) |
 | `CHF_DB_ENGINE_ARGUMENTS_STYLE` | enum | Optional: `SHORTEN_LONG` (default), `SHORTEN_ALL`, `FULL`, or `ROWS` ([see config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs)) |
 
 `CHF_DB_URL`, `CHF_DB_USERNAME`, and `CHF_DB_NAME` are all required: if any of them is missing, no database configuration is added. If only some of them are set, the server log names the missing ones.
 
+`CHF_DB_TLS_CERT_PATH` and `CHF_DB_TLS_KEY_PATH` are set together, or not at all. Empty values are the same as unset ones. If only one of them is set, or if they are used with a `CHF_DB_URL` that doesn't start with `https://`, the database configuration is skipped and an error is written to the server log.
+
 The resulting configuration uses `CHF_DB_NAME` as both the only target database and the presentation database, with `joinEdgeStyle` taken from `CHF_DB_JOIN_EDGE_STYLE`, `distributedEdgeStyle` from `CHF_DB_DISTRIBUTED_EDGE_STYLE` and `engineArgumentsStyle` from `CHF_DB_ENGINE_ARGUMENTS_STYLE`.
 
 An entry in `config.json` with the same name is replaced by this configuration.
+
+---
+
+## TLS
+
+To connect over TLS, use an `https://` URL in `CHF_DB_URL`. Depending on the server, the following may be needed as well:
+
+| Variable | Needed when |
+|----------|-------------|
+| `NODE_EXTRA_CA_CERTS` | The server certificate is self-signed or signed by a private CA. A standard Node.js variable with the path to the CA certificate in PEM format. It applies to all connections, including those from `config.json` |
+| `CHF_DB_TLS_CERT_PATH` and `CHF_DB_TLS_KEY_PATH` | The server requires a client certificate (mutual TLS). Without `CHF_DB_PASSWORD`, the certificate is also used to log in |
+
+See [Secure Connections](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections) for all modes, setup instructions and troubleshooting.
 
 ---
 

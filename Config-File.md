@@ -50,19 +50,29 @@ Settings can also be provided or overridden with [environment variables](https:/
 
 The connection `url` is resolved from inside the ch-flow container, where `localhost` refers to the container itself. Use a name reachable from the container, such as the ClickHouse service name in Docker Compose (`clickhouse` in this example), or `host.docker.internal` to reach ClickHouse on the host machine with Docker Desktop.
 
+For `https://` connections, private certificate authorities and client certificates, see [Secure Connections](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections).
+
 ## Overview
 
 ### databaseConfigs
 
 An array of configurations for database connections.
 
-An entry is skipped, and an error is written to the server log, if `name`, `url` or `targetDatabases` is missing or empty, or if `username` is an empty string. `password` may be empty. When several entries have the same `name`, only the first valid one is kept.
+An entry is skipped, and an error is written to the server log, if `name`, `url` or `targetDatabases` is missing or empty, if `username` is an empty string, or if `tls` is invalid (see below). `password` may be empty. When several entries have the same `name`, only the first valid one is kept.
 
 Parts of the file with the wrong type, such as a `null` entry or a `databaseConfigs` that is not an array, are also ignored with an error in the server log. This applies to the other sections too, which then use their defaults.
 
  - `name`: A unique logical name used to identify the config. This value will appear in the database selection dropdown.
  - `config`
-   - `connectionSettings`: Includes ClickHouse `url`, `username`, and `password`.
+   - `connectionSettings`: How to connect to ClickHouse. See [Secure Connections](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections) for examples of each connection mode.
+     - `url`: URL of the ClickHouse HTTP interface, starting with `http://` or `https://`.
+     - `username`: Optional. If omitted, the `default` user is used.
+     - `password`: Optional. Omit it or leave it empty for a user without a password, or to log in with a client certificate.
+     - `tls`: Optional. A client certificate for servers that require mutual TLS. Leave it out if the server doesn't require one. It has two keys, which are set together and require an `https://` `url`:
+       - `certPath`: Path to the client certificate, in PEM format.
+       - `keyPath`: Path to the private key of the certificate, in PEM format and without a passphrase.
+
+       With a `password`, the certificate is used only to establish the connection. Without one, the certificate is also used to log in. A `tls` object with both paths empty or omitted is the same as no `tls`.
    - `targetDatabases`: An array of database names (each ClickHouse database is effectively a schema) to include in the flow chart.
    - `presentationDatabase`: Optional. The main database of the flow chart. Its tables are shown without the `database.` name prefix, while tables from other target databases keep it. If omitted, all tables are shown with the prefix.
    - `joinEdgeStyle`: Determines whether joined tables (including comma joins) and lookups (`dictGet`, `dictHas`, `dictIsIn` and `IN table`) are treated as an additional data source, and how their edges are drawn, both on the canvas and in exports. Default: `"DASHED"`, unless `respectJoins` is present. Tables selected `FROM` inside a subquery, including a joined one, are data sources regardless of this setting, and their edges are drawn as solid lines. Possible values:
