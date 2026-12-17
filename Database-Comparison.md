@@ -4,7 +4,7 @@ Only schemas are compared: tables, views, materialized views and dictionaries, t
 
 ## Starting a comparison
 
-Each side of a comparison is a configuration from the dropdown, so both databases have to be configured first, see [Config File](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File). They can be on different servers.
+Each side of a comparison is a configuration from the dropdown, so both databases have to be configured first, see [Config File](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs). They can be on different servers.
 
 1. Pick the first database in the dropdown in the top-left corner.
 1. Click `Add to comparison` next to it. The button is shown when there is more than one configuration.

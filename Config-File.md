@@ -50,7 +50,7 @@ Settings can also be provided or overridden with [environment variables](https:/
 
 The connection `url` is resolved from inside the ch-flow container, where `localhost` refers to the container itself. Use a name reachable from the container, such as the ClickHouse service name in Docker Compose (`clickhouse` in this example), or `host.docker.internal` to reach ClickHouse on the host machine with Docker Desktop.
 
-For `https://` connections, private certificate authorities and client certificates, see [Secure Connections](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections).
+For [`https://` connections](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections#tls), [private certificate authorities](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections#tls-with-a-custom-ca) and [client certificates](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections#mutual-tls-mtls), see Secure Connections.
 
 ## Overview
 
@@ -64,7 +64,7 @@ Parts of the file with the wrong type, such as a `null` entry or a `databaseConf
 
  - `name`: A unique logical name used to identify the config. This value will appear in the database selection dropdown.
  - `config`
-   - `connectionSettings`: How to connect to ClickHouse. See [Secure Connections](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections) for examples of each connection mode.
+   - `connectionSettings`: How to connect to ClickHouse. See [Secure Connections](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections#choosing-a-mode) for examples of each connection mode.
      - `url`: URL of the ClickHouse HTTP interface, starting with `http://` or `https://`.
      - `username`: Optional. If omitted, the `default` user is used.
      - `password`: Optional. Omit it or leave it empty for a user without a password, or to log in with a client certificate.

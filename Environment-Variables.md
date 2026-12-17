@@ -40,10 +40,10 @@ To connect over TLS, use an `https://` URL in `CHF_DB_URL`. Depending on the ser
 
 | Variable | Needed when |
 |----------|-------------|
-| `NODE_EXTRA_CA_CERTS` | The server certificate is self-signed or signed by a private CA. A standard Node.js variable with the path to the CA certificate in PEM format. It applies to all connections, including those from `config.json` |
-| `CHF_DB_TLS_CERT_PATH` and `CHF_DB_TLS_KEY_PATH` | The server requires a client certificate (mutual TLS). Without `CHF_DB_PASSWORD`, the certificate is also used to log in |
+| `NODE_EXTRA_CA_CERTS` | The server certificate is [self-signed or signed by a private CA](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections#tls-with-a-custom-ca). A standard Node.js variable with the path to the CA certificate in PEM format. It applies to all connections, including those from `config.json` |
+| `CHF_DB_TLS_CERT_PATH` and `CHF_DB_TLS_KEY_PATH` | The server [requires a client certificate (mutual TLS)](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections#mutual-tls-mtls). Without `CHF_DB_PASSWORD`, the certificate is also used to log in |
 
-See [Secure Connections](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections) for all modes, setup instructions and troubleshooting.
+See Secure Connections for [all modes](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections#choosing-a-mode), setup instructions and [troubleshooting](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections#troubleshooting).
 
 ---
 

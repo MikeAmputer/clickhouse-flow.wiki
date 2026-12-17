@@ -12,17 +12,17 @@ Every table, view and materialized view is a node, and an arrow points from a so
 
  - A table that stores data has a black header. Views, materialized views and other tables without their own data have a dark grey one.
  - The arrow in the header collapses or expands the list of columns.
- - The footer shows the engine. When the table has a sorting, partition, primary or sampling key, or engine arguments, the arrow in its footer shows them as rows. Engine arguments may be shortened, see `engineArgumentsStyle`.
- - A materialized view shows its query or its `CREATE` statement, depending on `materializedViewsConfig.renderMode`.
+ - The footer shows the engine. When the table has a sorting, partition, primary or sampling key, or engine arguments, the arrow in its footer shows them as rows. Engine arguments may be shortened, see [`engineArgumentsStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs).
+ - A materialized view shows its query or its `CREATE` statement, depending on [`materializedViewsConfig.renderMode`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#materializedviewsconfig).
  - A refreshable materialized view has an icon in the footer. Hover over it to see the refresh schedule, or the views it depends on.
- - Joined tables, dictionary lookups and `Distributed` links are drawn according to `joinEdgeStyle` and `distributedEdgeStyle`.
+ - Joined tables, dictionary lookups and `Distributed` links are drawn according to [`joinEdgeStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs) and [`distributedEdgeStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs).
  - A materialized view created without `TO` stores its data in a hidden inner table, named `.inner_id.<view uuid>` (or `.inner.<view name>` in databases with the `Ordinary` engine). The inner table is shown as a regular table, and an arrow leads to it from the view. Select from the view itself in queries, not from the inner table.
 
 ## Comparing databases
 
 With more than one configuration available, you can compare the schemas of two of them, for example dev and prod. Load the first one, click `Add to comparison` next to the dropdown and pick the second one in `Compare with`. Both are drawn as one graph, with added, removed and changed tables, columns and arrows marked.
 
-See [Database Comparison](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison) for how to read the result, step through the differences and compare table definitions.
+See Database Comparison for how to [read the result](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison#reading-the-result), [step through the differences](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison#stepping-through-the-differences) and [compare table definitions](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison#comparing-definitions).
 
 ## Search
 
@@ -112,6 +112,6 @@ Right-click the background and choose `Export as` to save the whole graph, not j
 
  - Open stats nodes are included as they are. Times stay in UTC, since hover text is not part of the export.
  - Buttons, the search box, the selection frame and search highlighting are left out.
- - Hover text such as shortened engine arguments is not exported. See `engineArgumentsStyle` for ways to keep that information.
+ - Hover text such as shortened engine arguments is not exported. See [`engineArgumentsStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs) for ways to keep that information.
 
 Close the stats nodes you do not want before exporting the whole graph. For a selected export, leave them out of the selection.

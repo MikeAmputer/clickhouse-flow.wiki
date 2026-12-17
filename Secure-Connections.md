@@ -12,7 +12,7 @@ ch-flow connects to ClickHouse over its HTTP interface, with or without TLS. Thi
 
 Each mode needs only the settings listed for it. Connections in different modes can be used [side by side](#several-connections).
 
-Every example below is shown twice: with [environment variables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Environment-Variables) for a single connection, and as `connectionSettings` of a [config file](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File) entry.
+Every example below is shown twice: with [environment variables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Environment-Variables#database-configuration) for a single connection, and as `connectionSettings` of a [config file](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs) entry.
 
 ## HTTP
 
