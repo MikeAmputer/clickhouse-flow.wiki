@@ -1,8 +1,14 @@
 Welcome to the official wiki for the **ch-flow** project!
 
-This app is designed for development environments and is distributed as a Docker image.
+ch-flow visualizes ClickHouse data flows and is distributed as a Docker image. It is especially useful in local and dev environments, where the schema changes often, and with secure connections and database comparison it works for staging and production too.
 
-See [Usage](https://github.com/MikeAmputer/clickhouse-flow/wiki/Usage) for what the canvas shows and how to work with it, including search, selection, the right-click menu, table stats and export. Connections and display options are described in [Config File](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File) and [Environment Variables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Environment-Variables). To connect over TLS or mTLS, see [Secure Connections](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections).
+## Where to start
+
+ - [Usage](https://github.com/MikeAmputer/clickhouse-flow/wiki/Usage): read the data flow graph, search tables and columns, open live table stats, export to PDF or SVG.
+ - [Database Comparison](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison): see how the schemas of two databases differ, such as dev and prod, or a database before and after a migration.
+ - [Config File](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File): set up one or several databases and adjust how the graph is displayed.
+ - [Environment Variables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Environment-Variables): configure a database and the app without a config file.
+ - [Secure Connections](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections): connect over TLS, with mutual TLS or with a client certificate login.
 
 If you have questions, run into issues, or want to share ideas, feel free to [open an issue](https://github.com/MikeAmputer/clickhouse-flow/issues) or join the conversation in [Discussions](https://github.com/MikeAmputer/clickhouse-flow/discussions).
 
