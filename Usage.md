@@ -12,11 +12,25 @@ Every table, view and materialized view is a node, and an arrow points from a so
 
  - A table that stores data has a black header. Views, materialized views and other tables without their own data have a dark grey one.
  - The arrow in the header collapses or expands the list of columns.
+ - `Nested` and long `Enum` types are shortened and can be expanded, see [Nested and Enum columns](#nested-and-enum-columns).
  - The footer shows the engine. When the table has a sorting, partition, primary or sampling key, or engine arguments, the arrow in its footer shows them as rows. Engine arguments may be shortened, see [`engineArgumentsStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs).
  - A materialized view shows its query or its `CREATE` statement, depending on [`materializedViewsConfig.renderMode`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#materializedviewsconfig).
  - A refreshable materialized view has an icon in the footer. Hover over it to see the refresh schedule, or the views it depends on.
  - Joined tables, dictionary lookups and `Distributed` links are drawn according to [`joinEdgeStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs) and [`distributedEdgeStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs).
  - A materialized view created without `TO` stores its data in a hidden inner table, named `.inner_id.<view uuid>` (or `.inner.<view name>` in databases with the `Ordinary` engine). The inner table is shown as a regular table, and an arrow leads to it from the view. Select from the view itself in queries, not from the inner table.
+
+## Nested and Enum columns
+
+A `Nested` or a long `Enum` column is shown with a shortened type, such as `Nested(…)` or `Enum8(…)`. Hover over the type to read it in full. The arrow next to it expands the column into rows:
+
+ - A `Nested` column has a row for each field, with its name and type. A field that is a `Nested` or a long `Enum` itself has its own arrow, at any depth.
+ - An `Enum` column has a row for each value, with its name and number.
+
+An `Enum` type of up to 40 characters, such as `Enum8('new' = 1, 'paid' = 2)`, is shown in full. An `Enum` inside `Array` or `Nullable` is shortened the same way. `Tuple` and `Map` types are always shown in full, even when they contain an `Enum`.
+
+By default ClickHouse flattens a `Nested` column into a separate array column for each field, such as `orders.id` and `orders.price`, and that is how they are shown. A `Nested` stays one column when the table was created with `flatten_nested = 0`. A `Nested` inside a flattened one is not flattened further, so it is shown as `Array(Nested(…))` and can be expanded.
+
+Expanding a column does not move the tables around it, so a long one can cover the table below.
 
 ## Comparing databases
 
@@ -26,7 +40,7 @@ See Database Comparison for how to [read the result](https://github.com/MikeAmpu
 
 ## Search
 
-Press `Ctrl+F` (`Cmd+F` on macOS) to search table and column names. Matching tables are highlighted and the others are faded. A table whose matching columns are hidden by a collapsed column list says how many columns match.
+Press `Ctrl+F` (`Cmd+F` on macOS) to search table and column names, fields of `Nested` columns and values of `Enum` columns. Matching tables are highlighted and the others are faded. A table whose matching columns are hidden by a collapsed column list says how many columns match, and a collapsed `Nested` or `Enum` column says how many of its fields or values match.
 
  - `Enter` and `Shift+Enter` step to the next and the previous match, lineage by lineage, and center the canvas on it.
  - `Esc` clears the table selection. With nothing selected, it closes the search.
@@ -112,6 +126,7 @@ Right-click the background and choose `Export as` to save the whole graph, not j
 
  - Open stats nodes are included as they are. Times stay in UTC, since hover text is not part of the export.
  - Buttons, the search box, the selection frame and search highlighting are left out.
+ - `Nested` and `Enum` columns are exported as they are on the canvas, expanded or collapsed. Expand the ones you want to keep in full.
  - Hover text such as shortened engine arguments is not exported. See [`engineArgumentsStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs) for ways to keep that information.
 
 Close the stats nodes you do not want before exporting the whole graph. For a selected export, leave them out of the selection.

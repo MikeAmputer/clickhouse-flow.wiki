@@ -52,6 +52,13 @@ A column that differs has a colored stripe on its left edge:
  - A removed column has a red stripe and is crossed out.
  - A changed column has a blue stripe. A new type is shown as `UInt32 → UInt64`. When the default value or expression changed, the type is underlined, and hovering over it shows the old and the new one.
 
+In a `Nested` or `Enum` column, the fields or values that differ are marked the same way, and the column starts expanded. See [Nested and Enum columns](https://github.com/MikeAmputer/clickhouse-flow/wiki/Usage#nested-and-enum-columns).
+
+ - A field with a new type is shown as `UInt32 → UInt64`. When only the order of the fields changed, the column stays collapsed, and hovering over its type says so.
+ - An `Enum` value with a new number is shown as `5 → 8`, and a renamed one as `'packed' → 'prepared'`. A value counts as renamed when its number stays the same.
+ - A very short `Enum` change is shown in full instead, such as `Enum8('a' = 1) → Enum8('a' = 1, 'b' = 2)`.
+ - When a column changes to or from a `Nested` or a long `Enum`, such as `Enum8(…) → String`, hovering over the type shows the full definition.
+
 ## Stepping through the differences
 
 The bar under the dropdowns counts the tables in each status, for example `2 added`, `2 removed`, `12 changed`. Click a count to focus on those tables: they are outlined, the other tables are faded and the canvas moves to the first one.
@@ -76,7 +83,7 @@ When each configuration has a single target database, the names of the two datab
 
 A table is marked `environment only` when nothing but the following differs:
 
- - `DEFINER`
+ - The user in `DEFINER`. On a materialized view, also whether `DEFINER = <user> SQL SECURITY DEFINER` is there at all, since it is the default and ClickHouse does not always store it.
  - The cluster name of a `Distributed` table
  - The broker list and the consumer group of a `Kafka` table
  - The address, database, user and password of a `PostgreSQL` or `MySQL` table
