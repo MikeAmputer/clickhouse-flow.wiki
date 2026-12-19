@@ -81,4 +81,15 @@ Each value provided will override the corresponding key in the `materializedView
 
 ---
 
+## MCP Settings
+
+Each value provided will override the corresponding key in the `mcpConfig` section of `config.json` at runtime.
+
+| Variable          | Type    | Description                                                                 | Default |
+|-------------------|---------|-----------------------------------------------------------------------------|---------|
+| `CHF_MCP_ENABLED` | boolean | Serve an MCP endpoint for AI agents at `/mcp` ([see MCP Server](https://github.com/MikeAmputer/clickhouse-flow/wiki/MCP-Server)) | `false` |
+| `CHF_MCP_TOKEN`   | string  | Optional token that clients must send as `Authorization: Bearer <token>`    | not set |
+
+---
+
 For those who want to dive deeper, you can find the [current environment variable schema in `env.ts`](https://github.com/MikeAmputer/clickhouse-flow/blob/master/app/config/env.ts).

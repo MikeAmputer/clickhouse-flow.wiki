@@ -4,7 +4,7 @@ To override the default configuration, you can mount your own `config.json` into
 docker run -p 3000:3000 -v $(pwd)/config.json:/app/config/config.json mikeamputer/ch-flow:latest
 ```
 
-Partial config is acceptable: `exportConfig`, `canvasConfig`, `materializedViewsConfig`, or any of their keys can be omitted to use the default values. Entries of `databaseConfigs` have no defaults, so describe each one in full.
+Partial config is acceptable: `exportConfig`, `canvasConfig`, `materializedViewsConfig`, `mcpConfig`, or any of their keys can be omitted to use the default values. Entries of `databaseConfigs` have no defaults, so describe each one in full.
 
 Values in the file are case-sensitive and are not validated. If the file is not valid JSON, it is ignored: the error is logged and default values are used.
 
@@ -29,10 +29,24 @@ Settings can also be provided or overridden with [environment variables](https:/
         "distributedEdgeStyle": "DOTTED",
         "engineArgumentsStyle": "SHORTEN_LONG"
       }
+    },
+    {
+      "name": "staging",
+      "config": {
+        "connectionSettings": {
+          "url": "https://clickhouse.staging.internal:8443",
+          "username": "ch_flow",
+          "tls": {
+            "certPath": "/app/certs/client.crt",
+            "keyPath": "/app/certs/client.key"
+          }
+        },
+        "targetDatabases": ["my_db", "my_db_analytics"],
+        "presentationDatabase": "my_db"
+      }
     }
   ],
   "exportConfig": {
-    "format": "PDF",
     "padding": 20
   },
   "canvasConfig": {
@@ -41,9 +55,12 @@ Settings can also be provided or overridden with [environment variables](https:/
     "backgroundColor": "#e0e0dc",
     "autoFitView": true
   },
-  "materializedViewsConfig":
-  {
+  "materializedViewsConfig": {
     "renderMode": "AS_SELECT"
+  },
+  "mcpConfig": {
+    "enabled": false,
+    "token": "change-me"
   }
 }
 ```
@@ -80,7 +97,7 @@ Parts of the file with the wrong type, such as a `null` entry or a `databaseConf
      - `COMMON` — Edges from joined tables and lookups look like any other edge.
      - `DASHED` — Edges from joined tables and lookups are drawn as dashed lines.
    - `respectJoins`: **Obsolete**, use `joinEdgeStyle`. It is used only when `joinEdgeStyle` is omitted: `true` is the same as `"COMMON"`, `false` as `"NONE"`.
-   - `distributedEdgeStyle`: Determines how a `Distributed` table is linked to its local table. The link has no arrow, and is drawn only when the local table is in one of the target databases. The local table is placed after the `Distributed` table when a materialized view writes into it, and before it otherwise. Default: `"DOTTED"`. Possible values:
+   - `distributedEdgeStyle`: Determines how a `Distributed` table is linked to its local table. The link has no arrow, and is drawn only when the local table is in one of the target databases. A `Distributed` table is placed directly under its local table. Default: `"DOTTED"`. Possible values:
      - `NONE` — No link.
      - `COMMON` — A solid line.
      - `DASHED` — A dashed line.
@@ -111,3 +128,10 @@ Parts of the file with the wrong type, such as a `null` entry or a `databaseConf
    - `ROWS` — Display materialized view output as regular table rows stated in DDL (legacy behavior).
    - `AS_SELECT` — Display the materialized view using its SELECT query.
    - `CREATE_COMMAND` — Display the full CREATE statement.
+
+### mcpConfig
+
+An endpoint that lets AI agents read the schema, data lineage and table stats of the configured databases. See [MCP Server](https://github.com/MikeAmputer/clickhouse-flow/wiki/MCP-Server) for what it exposes and how to connect a client.
+
+ - `enabled`: Serves the endpoint at `/mcp`. Default: `false`.
+ - `token`: Optional. When set, clients must send it as `Authorization: Bearer <token>`. An empty token makes the endpoint refuse all requests; leave the field out to allow access without one.
