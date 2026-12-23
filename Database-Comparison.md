@@ -86,8 +86,11 @@ A table is marked `environment only` when nothing but the following differs:
  - The user in `DEFINER`. On a materialized view, also whether `DEFINER = <user> SQL SECURITY DEFINER` is there at all, since it is the default and ClickHouse does not always store it.
  - The cluster name of a `Distributed` table
  - The broker list and the consumer group of a `Kafka` table
+ - The address, user, password and virtual host of a `RabbitMQ` table
+ - The servers, user, password, token, credentials file and queue group of a `NATS` table
  - The address, database, user and password of a `PostgreSQL` or `MySQL` table
  - The scheme and host of a `URL` table. The path is compared.
+ - The scheme and host, access key and secret of an `S3` table, or the name of its named collection. The path is compared, so a bucket name counts as a change when it is part of the path, as in `http://minio:9000/bucket/file.csv`. Having keys on one side and `NOSIGN` on the other is a change too.
  - The host, port, user and password of a dictionary source, and its database when the source is not ClickHouse
 
 If anything else differs as well, the table is `changed`.

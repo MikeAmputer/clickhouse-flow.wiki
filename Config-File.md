@@ -121,7 +121,7 @@ Parts of the file with the wrong type, such as a `null` entry or a `databaseConf
      - `DASHED` — A dashed line.
      - `DOTTED` — A dotted line.
    - `engineArgumentsStyle`: Determines how the arguments in the parentheses of a table engine are shown, such as those of `Distributed(...)`. `SETTINGS` are not arguments and are not affected. Default: `"SHORTEN_LONG"`. Possible values:
-     - `SHORTEN_LONG` — Arguments are replaced with `…`, which shows them on hover, when there are more than two of them, and for any arguments of `Replicated*`, `URL` and `File` engines.
+     - `SHORTEN_LONG` — Arguments are replaced with `…`, which shows them on hover, when there are more than two of them, and for any arguments of `Replicated*`, `URL`, `File` and `S3` engines.
      - `SHORTEN_ALL` — All arguments are replaced with `…`, which shows them on hover.
      - `FULL` — Arguments are written out after the engine name, however wide that makes the table.
      - `ROWS` — Only the engine name is shown. The arguments are listed in an `ENGINE ARGUMENTS` row of the expandable engine details.
