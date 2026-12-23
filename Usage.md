@@ -52,6 +52,12 @@ Press `Ctrl+F` (`Cmd+F` on macOS) to search table and column names, fields of `N
 
 Stats nodes are never matched by the search. They are faded for as long as the search is open.
 
+## Arranging arrows
+
+Tables can be dragged, and so can both ends of an arrow. Hover over an arrow to see a blue dot at each end, and drag a dot along the border of its table to change the order of the arrows, or around a corner to move the end to another side. When you release it, all ends on that side are spread evenly again.
+
+The new order stays when you move tables, and is included in the [export](#export). Like the positions of the tables, it is lost when the page is reloaded or another configuration is picked. Links of `Distributed` tables can be arranged in the same way, but the line to a stats node cannot. Nothing can be dragged while the layout is locked.
+
 ## Selection
 
 Click a table to select it. Hold `Shift`, or `Ctrl` (`Cmd` on macOS), and click tables to select several of them. Hold `Shift` and drag over the canvas to select an area. Press `Ctrl+A` (`Cmd+A` on macOS) to select every node on the canvas, stats nodes included. It does nothing while the layout is locked, or while a text field such as the search box has focus. Selected tables are drawn with a blue frame and can be dragged together. `Esc` clears the selection. The selection is what the `selected` entries of the [context menu](#context-menu) work on.
@@ -81,7 +87,7 @@ The entries for the selection are offered only when the node you click is part o
  - `Open in sandbox` opens the lineage of the table you clicked in the [sandbox](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox). It is left out when the sandbox is off, already open, or while comparing databases, and grayed out for tables that [cannot be copied](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#opening-a-sandbox).
  - `Export as` saves the whole graph, and `Export selected as` saves only the selected nodes. Both open a list of formats, `PDF` and `SVG`, when you click them or rest the pointer on them for a moment, see [Export](#export). The whole graph is exported from the background, so a click on a table offers only the selected export, and only when that table is selected.
  - `Fit view` fits the whole graph into view.
- - `Lock layout` stops tables from being dragged or selected, and clears the current selection. The menu entry turns into `Unlock layout`. Right-clicking a table still works, so its stats can be opened while the layout is locked.
+ - `Lock layout` stops tables from being dragged or selected and the ends of arrows from being dragged, and clears the current selection. The menu entry turns into `Unlock layout`. Right-clicking a table still works, so its stats can be opened while the layout is locked.
 
 ## Table stats
 
