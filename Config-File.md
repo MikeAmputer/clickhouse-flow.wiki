@@ -4,7 +4,7 @@ To override the default configuration, you can mount your own `config.json` into
 docker run -p 3000:3000 -v $(pwd)/config.json:/app/config/config.json mikeamputer/ch-flow:latest
 ```
 
-Partial config is acceptable: `exportConfig`, `canvasConfig`, `materializedViewsConfig`, `mcpConfig`, or any of their keys can be omitted to use the default values. Entries of `databaseConfigs` have no defaults, so describe each one in full.
+Partial config is acceptable: `exportConfig`, `canvasConfig`, `materializedViewsConfig`, `mcpConfig`, `sandboxConfig`, or any of their keys can be omitted to use the default values. Entries of `databaseConfigs` have no defaults, so describe each one in full.
 
 Values in the file are case-sensitive and are not validated. If the file is not valid JSON, it is ignored: the error is logged and default values are used.
 
@@ -61,6 +61,24 @@ Settings can also be provided or overridden with [environment variables](https:/
   "mcpConfig": {
     "enabled": false,
     "token": "change-me"
+  },
+  "sandboxConfig": {
+    "enabled": false,
+    "connectionSettings": {
+      "url": "http://clickhouse:8123",
+      "username": "ch_flow_sandbox",
+      "password": "change-me"
+    },
+    "database": "ch_flow_sandbox",
+    "lifetimeMinutes": 120,
+    "requestTimeoutSeconds": 30,
+    "allowRealData": true,
+    "maxRows": 1000,
+    "replaceLogTables": false,
+    "replaceMemoryTables": false,
+    "clickhouseSettings": {
+      "allow_suspicious_low_cardinality_types": 1
+    }
   }
 }
 ```
@@ -135,3 +153,20 @@ An endpoint that lets AI agents read the schema, data lineage and table stats of
 
  - `enabled`: Serves the endpoint at `/mcp`. Default: `false`.
  - `token`: Optional. When set, clients must send it as `Authorization: Bearer <token>`. An empty token makes the endpoint refuse all requests; leave the field out to allow access without one.
+
+### sandboxConfig
+
+A database where ch-flow may create empty copies of a lineage, to run test data through it. See [Sandbox](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox) for how it works and [which rights it needs](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#setting-it-up).
+
+ - `enabled`: Offers `Open in sandbox` in the context menu of tables. Default: `false`.
+ - `connectionSettings`: How to connect to the sandbox database, with the same keys as in [`databaseConfigs`](#databaseconfigs). `username` is required here.
+ - `database`: Name of the database for sandbox tables. It must exist already: ch-flow creates and drops only tables, views and dictionaries in it.
+ - `lifetimeMinutes`: A sandbox is removed when it has not been used for this many minutes. Default: `120`.
+ - `requestTimeoutSeconds`: How long ch-flow waits for ClickHouse without a response, a whole number of seconds ([see Timeout](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#timeout)). Default: `30`.
+ - `allowRealData`: Lets users copy rows of real tables into a sandbox. When it is `false`, ch-flow refuses to, and `Import` is disabled. Default: `true`.
+ - `maxRows`: The most rows that the sandbox shows, generates, pastes, saves or copies at once ([see Row limit](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#row-limit)). Default: `1000`.
+ - `replaceLogTables`: Create copies of `Log`, `TinyLog` and `StripeLog` tables as `MergeTree`, so that single rows can be deleted. See [Memory and Log tables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#memory-and-log-tables). Default: `false`.
+ - `replaceMemoryTables`: The same for `Memory` tables. Default: `false`.
+ - `clickhouseSettings`: [ClickHouse settings](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#clickhouse-settings) to send with every statement on the sandbox connection, such as those that allow types your tables use. Default: `{}`.
+
+If `url`, `username` or `database` is missing, or another value is invalid, the sandbox stays off and an error is written to the server log.

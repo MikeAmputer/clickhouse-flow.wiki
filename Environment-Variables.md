@@ -92,4 +92,27 @@ Each value provided will override the corresponding key in the `mcpConfig` secti
 
 ---
 
+## Sandbox Settings
+
+Each value provided will override the corresponding key in the `sandboxConfig` section of `config.json` at runtime.
+
+| Variable                        | Type    | Description                                                                 | Default |
+|---------------------------------|---------|-----------------------------------------------------------------------------|---------|
+| `CHF_SANDBOX_ENABLED`           | boolean | Let users run test data through copies of their tables ([see Sandbox](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox)) | `false` |
+| `CHF_SANDBOX_DB_URL`            | string  | Full connection URL of the sandbox database                                 | not set |
+| `CHF_SANDBOX_DB_USERNAME`       | string  | Username, with [rights to create and drop tables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#setting-it-up) | not set |
+| `CHF_SANDBOX_DB_PASSWORD`       | string  | Optional password                                                           | empty   |
+| `CHF_SANDBOX_DB_NAME`           | string  | Name of an existing database for sandbox tables                             | not set |
+| `CHF_SANDBOX_DB_TLS_CERT_PATH`  | string  | Optional path to a client certificate in PEM format, for mutual TLS         | not set |
+| `CHF_SANDBOX_DB_TLS_KEY_PATH`   | string  | Optional path to the private key of the client certificate, in PEM format and without a passphrase | not set |
+| `CHF_SANDBOX_LIFETIME_MINUTES`  | number  | A sandbox is removed when it has not been used for this many minutes        | `120`   |
+| `CHF_SANDBOX_REQUEST_TIMEOUT_SECONDS` | number | How long ch-flow waits for ClickHouse without a response, in whole seconds ([see Timeout](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#timeout)) | `30` |
+| `CHF_SANDBOX_ALLOW_REAL_DATA`   | boolean | Let users copy rows of real tables into a sandbox ([see Access](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#access)) | `true` |
+| `CHF_SANDBOX_MAX_ROWS`          | number  | The most rows that the sandbox shows, generates, pastes, saves or copies at once ([see Row limit](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#row-limit)) | `1000`  |
+| `CHF_SANDBOX_REPLACE_LOG_TABLES` | boolean | Create copies of `Log`, `TinyLog` and `StripeLog` tables as `MergeTree`, so that single rows can be deleted ([see Memory and Log tables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#memory-and-log-tables)) | `false` |
+| `CHF_SANDBOX_REPLACE_MEMORY_TABLES` | boolean | The same for `Memory` tables | `false` |
+| `CHF_SANDBOX_CLICKHOUSE_SETTINGS` | JSON object | [ClickHouse settings](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#clickhouse-settings) to send with every statement on the sandbox connection, such as `{"allow_suspicious_low_cardinality_types": 1}` | `{}` |
+
+---
+
 For those who want to dive deeper, you can find the [current environment variable schema in `env.ts`](https://github.com/MikeAmputer/clickhouse-flow/blob/master/app/config/env.ts).

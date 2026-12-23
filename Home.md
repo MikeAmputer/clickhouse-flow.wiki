@@ -6,6 +6,7 @@ ch-flow visualizes ClickHouse data flows and is distributed as a Docker image. I
 
  - [Usage](https://github.com/MikeAmputer/clickhouse-flow/wiki/Usage): read the data flow graph, search tables and columns, open live table stats, export to PDF or SVG.
  - [Database Comparison](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison): see how the schemas of two databases differ, such as dev and prod, or a database before and after a migration.
+ - [Sandbox](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox): run test data through empty copies of your tables and views, and see what every step does to it.
  - [Config File](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File): set up one or several databases and adjust how the graph is displayed.
  - [Environment Variables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Environment-Variables): configure a database and the app without a config file.
  - [MCP Server](https://github.com/MikeAmputer/clickhouse-flow/wiki/MCP-Server): let AI agents explore your schema, data lineage and table stats.

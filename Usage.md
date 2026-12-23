@@ -14,6 +14,7 @@ Every table, view and materialized view is a node, and an arrow points from a so
  - The arrow in the header collapses or expands the list of columns.
  - `Nested` and long `Enum` types are shortened and can be expanded, see [Nested and Enum columns](#nested-and-enum-columns).
  - The footer shows the engine. When the table has a sorting, partition, primary or sampling key, or engine arguments, the arrow in its footer shows them as rows. Engine arguments may be shortened, see [`engineArgumentsStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs).
+ - A table with projections has a `PROJECTIONS` row below those. The arrow in that row lists their names, and the arrow next to a name shows the query of that projection.
  - A materialized view shows its query or its `CREATE` statement, depending on [`materializedViewsConfig.renderMode`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#materializedviewsconfig).
  - A refreshable materialized view has an icon in the footer. Hover over it to see the refresh schedule, or the views it depends on.
  - Joined tables, dictionary lookups and `Distributed` links are drawn according to [`joinEdgeStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs) and [`distributedEdgeStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs).
@@ -38,6 +39,10 @@ With more than one configuration available, you can compare the schemas of two o
 
 See Database Comparison for how to [read the result](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison#reading-the-result), [step through the differences](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison#stepping-through-the-differences) and [compare table definitions](https://github.com/MikeAmputer/clickhouse-flow/wiki/Database-Comparison#comparing-definitions).
 
+## Sandbox
+
+When it is enabled, right-click a table and choose `Open in sandbox` to run test data through its lineage. ch-flow creates empty copies of the tables and views, you insert rows, and you see what every view makes of them. See [Sandbox](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox) for how to set it up and use it.
+
 ## Search
 
 Press `Ctrl+F` (`Cmd+F` on macOS) to search table and column names, fields of `Nested` columns and values of `Enum` columns. Matching tables are highlighted and the others are faded. A table whose matching columns are hidden by a collapsed column list says how many columns match, and a collapsed `Nested` or `Enum` column says how many of its fields or values match.
@@ -59,9 +64,9 @@ Right-click the canvas to open a menu. Its entries depend on where you click and
 | --- | --- |
 | Background | `Export as`, `Fit view`, `Lock layout` |
 | Background, something selected | `Export as`, `Export selected as`, `Fit view`, `Lock layout` |
-| Table | `Show stats` |
-| Table that is selected | `Show stats`, `Export selected as` |
-| Table that is selected together with other nodes | `Show stats`, `Show stats for selected`, `Export selected as` |
+| Table | `Show stats`, `Open in sandbox` |
+| Table that is selected | `Show stats`, `Open in sandbox`, `Export selected as` |
+| Table that is selected together with other nodes | `Show stats`, `Show stats for selected`, `Open in sandbox`, `Export selected as` |
 | Stats node | `Reload stats`, `Close` |
 | Stats node that is the only selected node | `Reload stats`, `Export selected as`, `Close` |
 | Stats node that is selected together with other stats nodes | `Reload selected`, `Export selected as`, `Close selected` |
@@ -73,6 +78,7 @@ The entries for the selection are offered only when the node you click is part o
  - `Show stats for selected` opens the stats of every selected table that can have them. It is grayed out when none of them can, and left out when only stats nodes are selected.
  - `Reload stats` reads the numbers of a stats node again, and `Close` closes it, like the cross in its header. They act on the stats node you clicked, when it is not selected or is the only selected node.
  - `Reload selected` and `Close selected` do the same for every selected stats node. They replace the two entries above when the stats node you clicked is selected together with other nodes. Selected tables are left alone.
+ - `Open in sandbox` opens the lineage of the table you clicked in the [sandbox](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox). It is left out when the sandbox is off, already open, or while comparing databases, and grayed out for tables that [cannot be copied](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#opening-a-sandbox).
  - `Export as` saves the whole graph, and `Export selected as` saves only the selected nodes. Both open a list of formats, `PDF` and `SVG`, when you click them or rest the pointer on them for a moment, see [Export](#export). The whole graph is exported from the background, so a click on a table offers only the selected export, and only when that table is selected.
  - `Fit view` fits the whole graph into view.
  - `Lock layout` stops tables from being dragged or selected, and clears the current selection. The menu entry turns into `Unlock layout`. Right-clicking a table still works, so its stats can be opened while the layout is locked.
@@ -127,6 +133,7 @@ Right-click the background and choose `Export as` to save the whole graph, not j
  - Open stats nodes are included as they are. Times stay in UTC, since hover text is not part of the export.
  - Buttons, the search box, the selection frame and search highlighting are left out.
  - `Nested` and `Enum` columns are exported as they are on the canvas, expanded or collapsed. Expand the ones you want to keep in full.
+ - Projections are exported as they are on the canvas. With the `PROJECTIONS` row open all their names are included, but only the queries you have opened.
  - Hover text such as shortened engine arguments is not exported. See [`engineArgumentsStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs) for ways to keep that information.
 
 Close the stats nodes you do not want before exporting the whole graph. For a selected export, leave them out of the selection.
