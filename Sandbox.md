@@ -121,6 +121,8 @@ What is copied depends on whether a table is connected to others on the canvas:
 | Connected to others | Tables, views, materialized and refreshable views, dictionaries that load from this server, tables with the `Dictionary` engine, `Buffer` tables, which [pass their rows on at once](#buffer-tables) | `Distributed` tables, by the copy of their local table. `Kafka`, `PostgreSQL`, `File`, `URL` and other external tables, by an empty `MergeTree` table. Dictionaries that load from another server or outside ClickHouse, by a dictionary that loads from an empty table. `Memory` and `Log` tables, by an empty `MergeTree` table, [if configured](#memory-and-log-tables) | `LiveView` and `WindowView` tables |
 | On their own | Tables that keep rows of their own, such as `MergeTree`, `Memory`, `Log`, `Set` and `Join` tables, to see how rows fit into them and what their `MATERIALIZED` columns compute | `Memory` and `Log` tables, if configured | External tables, `Distributed` and `Buffer` tables, dictionaries, views and `Null` tables |
 
+For every engine on its own, see [Table Engines](https://github.com/MikeAmputer/clickhouse-flow/wiki/Table-Engines).
+
 The tables that are left out stay on the canvas, faded, and `Open in sandbox` is grayed out for them.
 
 A replaced external table never reads from or writes to the outside system. Its panel shows both engines, such as `Kafka → MergeTree`, and a warning that says what it does in production and what it does here instead:
