@@ -32,6 +32,7 @@ It is served at `/mcp` over Streamable HTTP, on the same port as the app.
 
  - The token is optional. When it is set, clients must send it as `Authorization: Bearer <token>`. Without it, anyone who can reach ch-flow can read the definitions of all tables in the target databases. If it is set but empty, for example by an unset variable in a compose file, the endpoint refuses all requests with `503`.
  - Requests with an `Origin` header are rejected, so the endpoint cannot be called from a web page.
+ - If ch-flow runs behind a login, see [MCP behind a login](https://github.com/MikeAmputer/clickhouse-flow/wiki/Authentication#mcp-behind-a-login).
 
 ## Tools
 

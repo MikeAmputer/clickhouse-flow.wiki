@@ -5,7 +5,7 @@ It is off by default, because it needs a database where ch-flow may create and d
 ## Access
 
 > [!WARNING]
-> ch-flow has no login. While the sandbox is enabled, anyone who can open ch-flow can create tables in the sandbox database, insert into them, and see rows copied from the tables of the configured databases. Enable it only where that is acceptable.
+> ch-flow has no login. While the sandbox is enabled, anyone who can open ch-flow can create tables in the sandbox database, insert into them, and see rows copied from the tables of the configured databases. Enable it only where that is acceptable, or put a [login](https://github.com/MikeAmputer/clickhouse-flow/wiki/Authentication) in front of ch-flow.
 
 To keep real rows out of sandboxes, set `allowRealData` to `false` in the [config file](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#sandboxconfig), or `CHF_SANDBOX_ALLOW_REAL_DATA`. The sandbox then never reads rows of your tables, and `Import` is disabled. Rows can still be typed in, pasted and generated.
 

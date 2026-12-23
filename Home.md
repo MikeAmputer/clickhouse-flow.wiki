@@ -12,6 +12,7 @@ ch-flow visualizes ClickHouse data flows and is distributed as a Docker image. I
  - [Environment Variables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Environment-Variables): configure a database and the app without a config file.
  - [MCP Server](https://github.com/MikeAmputer/clickhouse-flow/wiki/MCP-Server): let AI agents explore your schema, data lineage and table stats.
  - [Secure Connections](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections): connect over TLS, with mutual TLS or with a client certificate login.
+ - [Authentication](https://github.com/MikeAmputer/clickhouse-flow/wiki/Authentication): put a login in front of ch-flow, with basic auth or single sign-on.
 
 If you have questions, run into issues, or want to share ideas, feel free to [open an issue](https://github.com/MikeAmputer/clickhouse-flow/issues) or join the conversation in [Discussions](https://github.com/MikeAmputer/clickhouse-flow/discussions).
 
