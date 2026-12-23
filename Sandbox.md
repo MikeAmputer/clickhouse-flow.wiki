@@ -118,8 +118,8 @@ What is copied depends on whether a table is connected to others on the canvas:
 
 | | Copied as it is | Replaced by a local table, with a warning | Left out |
 | --- | --- | --- | --- |
-| Connected to others | Tables, views, materialized and refreshable views, dictionaries that load from this server, tables with the `Dictionary` engine | `Distributed` tables, by the copy of their local table. `Kafka`, `PostgreSQL`, `File`, `URL` and other external tables, by an empty `MergeTree` table. Dictionaries that load from another server or outside ClickHouse, by a dictionary that loads from an empty table. `Memory` and `Log` tables, by an empty `MergeTree` table, [if configured](#memory-and-log-tables) | `LiveView` and `WindowView` tables |
-| On their own | Tables that keep rows of their own, such as `MergeTree`, `Memory`, `Log`, `Set` and `Join` tables, to see how rows fit into them and what their `MATERIALIZED` columns compute | `Memory` and `Log` tables, if configured | External tables, `Distributed` tables, dictionaries, views and `Null` tables |
+| Connected to others | Tables, views, materialized and refreshable views, dictionaries that load from this server, tables with the `Dictionary` engine, `Buffer` tables, which [pass their rows on at once](#buffer-tables) | `Distributed` tables, by the copy of their local table. `Kafka`, `PostgreSQL`, `File`, `URL` and other external tables, by an empty `MergeTree` table. Dictionaries that load from another server or outside ClickHouse, by a dictionary that loads from an empty table. `Memory` and `Log` tables, by an empty `MergeTree` table, [if configured](#memory-and-log-tables) | `LiveView` and `WindowView` tables |
+| On their own | Tables that keep rows of their own, such as `MergeTree`, `Memory`, `Log`, `Set` and `Join` tables, to see how rows fit into them and what their `MATERIALIZED` columns compute | `Memory` and `Log` tables, if configured | External tables, `Distributed` and `Buffer` tables, dictionaries, views and `Null` tables |
 
 The tables that are left out stay on the canvas, faded, and `Open in sandbox` is grayed out for them.
 
@@ -133,9 +133,19 @@ A replaced external table never reads from or writes to the outside system. Its 
 
 ClickHouse 26.11 and newer reserve the names `_table` and `_database` in `MergeTree` tables, so the copy of a `Merge` table does not get these columns there. Views then read names from the sandbox, such as `chflow_sandbox_..._table_my_db:orders`, and the panel warns about it. To get the columns, set `allow_reserved_column_names` to `1` in [`clickhouseSettings`](#clickhouse-settings). Views that read `_table` or `_database` from any other copy also get names from the sandbox, with a warning.
 
+What happens to a `Buffer` table is described [below](#buffer-tables).
+
 Copies change in smaller ways too: `Replicated*` engines become plain ones, and table TTLs and storage policies are removed. The panel says so in a note.
 
 A table or view that cannot be created is faded as well. Click it to see why. The rest of the sandbox still works.
+
+### Buffer tables
+
+In production a `Buffer` table keeps rows in memory and writes them into its target later, when one of its limits is reached. In the sandbox it is a `Buffer` table too, but it writes into the copy of the target and passes every row on at once. You see right away what the target and the views that read it make of the rows, and the panel warns about the difference.
+
+ - A `Buffer` table is empty once it has passed its rows on, but it still shows rows. As in production, reading it also returns the rows of its target. Delete and clear them there.
+ - As in production, a materialized view on the `Buffer` table runs when rows are inserted into it and gets only those rows. One on the target runs when the rows arrive there.
+ - When ch-flow has not loaded the target, or the `Buffer` table has none, a `MergeTree` table that keeps the rows takes its place, with a warning.
 
 ## Working with rows
 
@@ -211,6 +221,6 @@ ch-flow waits 30 seconds for ClickHouse, and then the panel says that the server
  - Views with parameters cannot be shown.
  - A view is not created when it uses a table function such as `url()`, or a table that ch-flow does not connect to it. That includes `Join` tables read only through `joinGet`.
  - A materialized view is not created when ch-flow has not loaded the table it writes into.
- - A materialized view is not created when the rows it writes would come back to it again and again. This can happen when `Distributed` tables are replaced by their local tables. The panel warns about it.
+ - A materialized view is not created when the rows it writes would come back to it again and again. This can happen when `Distributed` tables are replaced by their local tables, or when a `Buffer` table writes into a table that feeds it. The panel warns about it.
  - Dictionaries need a password in the sandbox connection, so they are not created when it logs in with a [client certificate only](https://github.com/MikeAmputer/clickhouse-flow/wiki/Secure-Connections#mtls-with-certificate-authentication).
  - If the sandbox server is older than the one with your data, it may not accept some definitions.
