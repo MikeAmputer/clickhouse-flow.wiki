@@ -20,15 +20,12 @@ These values define a database configuration that is added to the beginning of t
 | `CHF_DB_CONFIG_NAME` | string  | Optional name used to identify this database configuration (defaults to `CHF_DB_NAME` if not set) |
 | `CHF_DB_TLS_CERT_PATH` | string | Optional path to a client certificate in PEM format, for mutual TLS ([see TLS section](#tls)) |
 | `CHF_DB_TLS_KEY_PATH` | string | Optional path to the private key of the client certificate, in PEM format and without a passphrase |
-| `CHF_DB_JOIN_EDGE_STYLE` | enum | Optional: `NONE`, `COMMON`, or `DASHED` (default) ([see config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs)) |
-| `CHF_DB_DISTRIBUTED_EDGE_STYLE` | enum | Optional: `NONE`, `COMMON`, `DASHED`, or `DOTTED` (default) ([see config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs)) |
-| `CHF_DB_ENGINE_ARGUMENTS_STYLE` | enum | Optional: `SHORTEN_LONG` (default), `SHORTEN_ALL`, `FULL`, or `ROWS` ([see config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs)) |
 
 `CHF_DB_URL`, `CHF_DB_USERNAME`, and `CHF_DB_NAME` are all required: if any of them is missing, no database configuration is added. If only some of them are set, the server log names the missing ones.
 
 `CHF_DB_TLS_CERT_PATH` and `CHF_DB_TLS_KEY_PATH` are set together, or not at all. Empty values are the same as unset ones. If only one of them is set, or if they are used with a `CHF_DB_URL` that doesn't start with `https://`, the database configuration is skipped and an error is written to the server log.
 
-The resulting configuration uses `CHF_DB_NAME` as both the only target database and the presentation database, with `joinEdgeStyle` taken from `CHF_DB_JOIN_EDGE_STYLE`, `distributedEdgeStyle` from `CHF_DB_DISTRIBUTED_EDGE_STYLE` and `engineArgumentsStyle` from `CHF_DB_ENGINE_ARGUMENTS_STYLE`.
+The resulting configuration uses `CHF_DB_NAME` as both the only target database and the presentation database.
 
 An entry in `config.json` with the same name is replaced by this configuration.
 
@@ -53,7 +50,6 @@ Each value provided will override the corresponding key in the `exportConfig` se
 
 | Variable            | Type   | Description                            | Allowed Values      |
 |---------------------|--------|----------------------------------------|---------------------|
-| `CHF_EXPORT_FORMAT` | enum   | Deprecated, has no effect              | `PDF`, `SVG`        |
 | `CHF_EXPORT_PADDING`| number | Padding (in pixels) applied on export  | Non-negative integer|
 
 ---
@@ -71,13 +67,16 @@ Each value provided will override the corresponding key in the `canvasConfig` se
 
 ---
 
-## Materialized View Settings
+## Styling Settings
 
-Each value provided will override the corresponding key in the `materializedViewsConfig` section of `config.json` at runtime.
+Each value provided will override the corresponding key in the `stylingConfig` section of `config.json` at runtime. See the [config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#stylingconfig) for what the values mean.
 
-| Variable                       | Type    | Description                                         | Notes / Example          |
-|--------------------------------|---------|-----------------------------------------------------|--------------------------|
-| `CHF_MAT_VIEWS_RENDER_MODE`    | enum    | Determines how a materialized view is displayed     | `ROWS`, `AS_SELECT`, `CREATE_COMMAND` ([see config section](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#materializedviewsconfig)) |
+| Variable                              | Type | Description                                                        | Allowed Values |
+|---------------------------------------|------|--------------------------------------------------------------------|----------------|
+| `CHF_STYLING_JOIN_EDGE_STYLE`         | enum | How edges from joined tables and lookups are drawn                 | `NONE`, `COMMON`, `DASHED` (default) |
+| `CHF_STYLING_DISTRIBUTED_EDGE_STYLE`  | enum | How a `Distributed` table is linked to its local table             | `NONE`, `COMMON`, `DASHED`, `DOTTED` (default) |
+| `CHF_STYLING_ENGINE_ARGUMENTS_STYLE`  | enum | How the arguments of a table engine are shown                      | `SHORTEN_LONG` (default), `SHORTEN_ALL`, `FULL`, `ROWS` |
+| `CHF_STYLING_MATERIALIZED_VIEW_STYLE` | enum | How a materialized view is displayed                               | `ROWS`, `AS_SELECT` (default), `CREATE_COMMAND` |
 
 ---
 
@@ -112,6 +111,20 @@ Each value provided will override the corresponding key in the `sandboxConfig` s
 | `CHF_SANDBOX_REPLACE_LOG_TABLES` | boolean | Create copies of `Log`, `TinyLog` and `StripeLog` tables as `MergeTree`, so that single rows can be deleted ([see Memory and Log tables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#memory-and-log-tables)) | `false` |
 | `CHF_SANDBOX_REPLACE_MEMORY_TABLES` | boolean | The same for `Memory` tables | `false` |
 | `CHF_SANDBOX_CLICKHOUSE_SETTINGS` | JSON object | [ClickHouse settings](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#clickhouse-settings) to send with every statement on the sandbox connection, such as `{"allow_suspicious_low_cardinality_types": 1}` | `{}` |
+
+---
+
+## Upgrading from 0.x
+
+Version 1.0 renames the variables of display settings, which now apply to all databases and not only to the one from `CHF_DB_*`. The old names are ignored without an error:
+
+| Before 1.0 | Since 1.0 |
+|------------|-----------|
+| `CHF_DB_JOIN_EDGE_STYLE` | `CHF_STYLING_JOIN_EDGE_STYLE` |
+| `CHF_DB_DISTRIBUTED_EDGE_STYLE` | `CHF_STYLING_DISTRIBUTED_EDGE_STYLE` |
+| `CHF_DB_ENGINE_ARGUMENTS_STYLE` | `CHF_STYLING_ENGINE_ARGUMENTS_STYLE` |
+| `CHF_MAT_VIEWS_RENDER_MODE` | `CHF_STYLING_MATERIALIZED_VIEW_STYLE` |
+| `CHF_EXPORT_FORMAT` | Removed, it had no effect |
 
 ---
 

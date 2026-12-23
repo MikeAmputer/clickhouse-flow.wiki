@@ -99,6 +99,6 @@ Replication is not treated as an environment difference: `ReplicatedMergeTree` c
 
 ## Good to know
 
- - Display options such as join handling, edge styles and engine argument style are taken from the configuration of the first database.
+ - Display options such as join handling, edge styles and engine argument style are the same as for a single database, see [`stylingConfig`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#stylingconfig).
  - Table stats are not available while comparing. Cancel the comparison to open them.
  - A comparison can be exported to `PDF` or `SVG` like any graph. Labels and colors are included.

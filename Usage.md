@@ -13,11 +13,11 @@ Every table, view and materialized view is a node, and an arrow points from a so
  - A table that stores data has a black header. Views, materialized views and other tables without their own data have a dark grey one.
  - The arrow in the header collapses or expands the list of columns.
  - `Nested` and long `Enum` types are shortened and can be expanded, see [Nested and Enum columns](#nested-and-enum-columns).
- - The footer shows the engine. When the table has a sorting, partition, primary or sampling key, or engine arguments, the arrow in its footer shows them as rows. Engine arguments may be shortened, see [`engineArgumentsStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs).
+ - The footer shows the engine. When the table has a sorting, partition, primary or sampling key, or engine arguments, the arrow in its footer shows them as rows. Engine arguments may be shortened, see [`engineArgumentsStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#stylingconfig).
  - A table with projections has a `PROJECTIONS` row below those. The arrow in that row lists their names, and the arrow next to a name shows the query of that projection.
- - A materialized view shows its query or its `CREATE` statement, depending on [`materializedViewsConfig.renderMode`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#materializedviewsconfig).
+ - A materialized view shows its query or its `CREATE` statement, depending on [`materializedViewStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#stylingconfig).
  - A refreshable materialized view has an icon in the footer. Hover over it to see the refresh schedule, or the views it depends on.
- - Joined tables, dictionary lookups and `Distributed` links are drawn according to [`joinEdgeStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs) and [`distributedEdgeStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs).
+ - Joined tables, dictionary lookups and `Distributed` links are drawn according to [`joinEdgeStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#stylingconfig) and [`distributedEdgeStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#stylingconfig).
  - A materialized view created without `TO` stores its data in a hidden inner table, named `.inner_id.<view uuid>` (or `.inner.<view name>` in databases with the `Ordinary` engine). The inner table is shown as a regular table, and an arrow leads to it from the view. Select from the view itself in queries, not from the inner table.
 
 ## Nested and Enum columns
@@ -143,6 +143,6 @@ Right-click the background and choose `Export as` to save the whole graph, not j
  - Buttons, the search box, the selection frame and search highlighting are left out.
  - `Nested` and `Enum` columns are exported as they are on the canvas, expanded or collapsed. Expand the ones you want to keep in full.
  - Projections are exported as they are on the canvas. With the `PROJECTIONS` row open all their names are included, but only the queries you have opened.
- - Hover text such as shortened engine arguments is not exported. See [`engineArgumentsStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#databaseconfigs) for ways to keep that information.
+ - Hover text such as shortened engine arguments is not exported. See [`engineArgumentsStyle`](https://github.com/MikeAmputer/clickhouse-flow/wiki/Config-File#stylingconfig) for ways to keep that information.
 
 Close the stats nodes you do not want before exporting the whole graph. For a selected export, leave them out of the selection.

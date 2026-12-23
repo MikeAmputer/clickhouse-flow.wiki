@@ -4,7 +4,7 @@ To override the default configuration, you can mount your own `config.json` into
 docker run -p 3000:3000 -v $(pwd)/config.json:/app/config/config.json mikeamputer/ch-flow:latest
 ```
 
-Partial config is acceptable: `exportConfig`, `canvasConfig`, `materializedViewsConfig`, `mcpConfig`, `sandboxConfig`, or any of their keys can be omitted to use the default values. Entries of `databaseConfigs` have no defaults, so describe each one in full.
+Partial config is acceptable: `exportConfig`, `canvasConfig`, `stylingConfig`, `mcpConfig`, `sandboxConfig`, or any of their keys can be omitted to use the default values. Entries of `databaseConfigs` have no defaults, so describe each one in full.
 
 Values in the file are case-sensitive and are not validated. If the file is not valid JSON, it is ignored: the error is logged and default values are used.
 
@@ -24,10 +24,7 @@ Settings can also be provided or overridden with [environment variables](https:/
           "password": "developer"
         },
         "targetDatabases": ["flow_test"],
-        "presentationDatabase": "flow_test",
-        "joinEdgeStyle": "DASHED",
-        "distributedEdgeStyle": "DOTTED",
-        "engineArgumentsStyle": "SHORTEN_LONG"
+        "presentationDatabase": "flow_test"
       }
     },
     {
@@ -55,8 +52,11 @@ Settings can also be provided or overridden with [environment variables](https:/
     "backgroundColor": "#e0e0dc",
     "autoFitView": true
   },
-  "materializedViewsConfig": {
-    "renderMode": "AS_SELECT"
+  "stylingConfig": {
+    "joinEdgeStyle": "DASHED",
+    "distributedEdgeStyle": "DOTTED",
+    "engineArgumentsStyle": "SHORTEN_LONG",
+    "materializedViewStyle": "AS_SELECT"
   },
   "mcpConfig": {
     "enabled": false,
@@ -110,27 +110,9 @@ Parts of the file with the wrong type, such as a `null` entry or a `databaseConf
        With a `password`, the certificate is used only to establish the connection. Without one, the certificate is also used to log in. A `tls` object with both paths empty or omitted is the same as no `tls`.
    - `targetDatabases`: An array of database names (each ClickHouse database is effectively a schema) to include in the flow chart.
    - `presentationDatabase`: Optional. The main database of the flow chart. Its tables are shown without the `database.` name prefix, while tables from other target databases keep it. If omitted, all tables are shown with the prefix.
-   - `joinEdgeStyle`: Determines whether joined tables (including comma joins) and lookups (`dictGet`, `dictHas`, `dictIsIn` and `IN table`) are treated as an additional data source, and how their edges are drawn, both on the canvas and in exports. Default: `"DASHED"`, unless `respectJoins` is present. Tables selected `FROM` inside a subquery, including a joined one, are data sources regardless of this setting, and their edges are drawn as solid lines. Possible values:
-     - `NONE` — Joined tables and lookups add no edges.
-     - `COMMON` — Edges from joined tables and lookups look like any other edge.
-     - `DASHED` — Edges from joined tables and lookups are drawn as dashed lines.
-   - `respectJoins`: **Obsolete**, use `joinEdgeStyle`. It is used only when `joinEdgeStyle` is omitted: `true` is the same as `"COMMON"`, `false` as `"NONE"`.
-   - `distributedEdgeStyle`: Determines how a `Distributed` table is linked to its local table. The link has no arrow, and is drawn only when the local table is in one of the target databases. A `Distributed` table is placed directly under its local table. Default: `"DOTTED"`. Possible values:
-     - `NONE` — No link.
-     - `COMMON` — A solid line.
-     - `DASHED` — A dashed line.
-     - `DOTTED` — A dotted line.
-   - `engineArgumentsStyle`: Determines how the arguments in the parentheses of a table engine are shown, such as those of `Distributed(...)`. `SETTINGS` are not arguments and are not affected. Default: `"SHORTEN_LONG"`. Possible values:
-     - `SHORTEN_LONG` — Arguments are replaced with `…`, which shows them on hover, when there are more than two of them, and for any arguments of `Replicated*`, `URL`, `File` and `S3` engines.
-     - `SHORTEN_ALL` — All arguments are replaced with `…`, which shows them on hover.
-     - `FULL` — Arguments are written out after the engine name, however wide that makes the table.
-     - `ROWS` — Only the engine name is shown. The arguments are listed in an `ENGINE ARGUMENTS` row of the expandable engine details.
-
-     Hover text is not part of PDF and SVG exports. Use `FULL` to include the arguments in them, or `ROWS` and expand the details before exporting.
 
 ### exportConfig
 
- - `format`: Deprecated and has no effect. The format is picked in the right-click menu each time something is exported. The setting is still accepted, so existing configurations keep working.
  - `padding`: Padding (in pixels) around the exported content. Default: `20`.
 
 ### canvasConfig
@@ -140,9 +122,27 @@ Parts of the file with the wrong type, such as a `null` entry or a `databaseConf
  - `backgroundColor`: Hex color for canvas background. Default: `"#e0e0dc"`.
  - `autoFitView`: Fit view of flow chart on database selection. Default: `true`.
 
-### materializedViewsConfig
+### stylingConfig
 
- - `renderMode`: Determines how a materialized view is displayed. Default: `"AS_SELECT"`. Possible values:
+How tables and edges are drawn, for all databases and comparisons.
+
+ - `joinEdgeStyle`: Determines whether joined tables (including comma joins) and lookups (`dictGet`, `dictHas`, `dictIsIn` and `IN table`) are treated as an additional data source, and how their edges are drawn, both on the canvas and in exports. Default: `"DASHED"`. Tables selected `FROM` inside a subquery, including a joined one, are data sources regardless of this setting, and their edges are drawn as solid lines. Possible values:
+   - `NONE` — Joined tables and lookups add no edges.
+   - `COMMON` — Edges from joined tables and lookups look like any other edge.
+   - `DASHED` — Edges from joined tables and lookups are drawn as dashed lines.
+ - `distributedEdgeStyle`: Determines how a `Distributed` table is linked to its local table. The link has no arrow, and is drawn only when the local table is in one of the target databases. A `Distributed` table is placed directly under its local table. Default: `"DOTTED"`. Possible values:
+   - `NONE` — No link.
+   - `COMMON` — A solid line.
+   - `DASHED` — A dashed line.
+   - `DOTTED` — A dotted line.
+ - `engineArgumentsStyle`: Determines how the arguments in the parentheses of a table engine are shown, such as those of `Distributed(...)`. `SETTINGS` are not arguments and are not affected. Default: `"SHORTEN_LONG"`. Possible values:
+   - `SHORTEN_LONG` — Arguments are replaced with `…`, which shows them on hover, when there are more than two of them, and for any arguments of `Replicated*`, `URL`, `File` and `S3` engines.
+   - `SHORTEN_ALL` — All arguments are replaced with `…`, which shows them on hover.
+   - `FULL` — Arguments are written out after the engine name, however wide that makes the table.
+   - `ROWS` — Only the engine name is shown. The arguments are listed in an `ENGINE ARGUMENTS` row of the expandable engine details.
+
+   Hover text is not part of PDF and SVG exports. Use `FULL` to include the arguments in them, or `ROWS` and expand the details before exporting.
+ - `materializedViewStyle`: Determines how a materialized view is displayed. Default: `"AS_SELECT"`. Possible values:
    - `ROWS` — Display materialized view output as regular table rows stated in DDL (legacy behavior).
    - `AS_SELECT` — Display the materialized view using its SELECT query.
    - `CREATE_COMMAND` — Display the full CREATE statement.
@@ -170,3 +170,18 @@ A database where ch-flow may create empty copies of a lineage, to run test data 
  - `clickhouseSettings`: [ClickHouse settings](https://github.com/MikeAmputer/clickhouse-flow/wiki/Sandbox#clickhouse-settings) to send with every statement on the sandbox connection, such as those that allow types your tables use. Default: `{}`.
 
 If `url`, `username` or `database` is missing, or another value is invalid, the sandbox stays off and an error is written to the server log.
+
+## Upgrading from 0.x
+
+Version 1.0 moves all display settings to [`stylingConfig`](#stylingconfig), where they apply to every database, and removes the settings that were deprecated. The old names are ignored without an error, so rename them when you upgrade:
+
+| Before 1.0 | Since 1.0 |
+|------------|-----------|
+| `joinEdgeStyle` of a database | `stylingConfig.joinEdgeStyle` |
+| `respectJoins` of a database | `stylingConfig.joinEdgeStyle`: `"COMMON"` for `true`, `"NONE"` for `false` |
+| `distributedEdgeStyle` of a database | `stylingConfig.distributedEdgeStyle` |
+| `engineArgumentsStyle` of a database | `stylingConfig.engineArgumentsStyle` |
+| `materializedViewsConfig.renderMode` | `stylingConfig.materializedViewStyle` |
+| `exportConfig.format` | Removed, it had no effect |
+
+The values of the moved settings are the same. For the variables, see [Environment Variables](https://github.com/MikeAmputer/clickhouse-flow/wiki/Environment-Variables#upgrading-from-0x).
